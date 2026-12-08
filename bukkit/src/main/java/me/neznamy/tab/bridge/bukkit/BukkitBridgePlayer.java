@@ -12,6 +12,7 @@ import org.bukkit.GameMode;
 import org.bukkit.entity.Player;
 import org.bukkit.metadata.MetadataValue;
 import org.bukkit.plugin.RegisteredServiceProvider;
+import org.bukkit.plugin.messaging.ChannelNotRegisteredException;
 import org.bukkit.potion.PotionEffectType;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -79,11 +80,21 @@ public class BukkitBridgePlayer extends BridgePlayer {
 
     @Override
     public void sendPluginMessage(byte[] message) {
+        BukkitBridge bridge = BukkitBridge.getInstance();
+        if (!bridge.isEnabled()) return;
         if (!channelRegistered) {
             queuedMessages.add(message);
             return;
         }
-        player.sendPluginMessage(BukkitBridge.getInstance(), TABBridge.CHANNEL_NAME, message);
+        try {
+            player.sendPluginMessage(bridge, TABBridge.CHANNEL_NAME, message);
+        } catch (ChannelNotRegisteredException ignored) {
+        } catch (IllegalArgumentException e) {
+            if (bridge.isEnabled()) {
+                System.out.println("[TAB-Bridge] Failed to send plugin message to " + player.getName() + ". Error: ");
+                e.printStackTrace();
+            }
+        }
     }
 
     @Override

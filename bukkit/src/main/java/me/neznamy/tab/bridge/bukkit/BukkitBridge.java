@@ -57,6 +57,7 @@ public class BukkitBridge extends JavaPlugin implements Listener {
 
     public void onDisable() {
         Bukkit.getMessenger().unregisterIncomingPluginChannel(this);
+        Bukkit.getMessenger().unregisterOutgoingPluginChannel(this);
         HandlerList.unregisterAll((Plugin)this);
         TABBridge.getInstance().unload();
     }
