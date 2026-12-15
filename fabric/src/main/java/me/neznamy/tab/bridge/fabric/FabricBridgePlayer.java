@@ -48,7 +48,7 @@ public class FabricBridgePlayer extends BridgePlayer {
 
     @Override
     public boolean hasPermission(@NonNull String permission) {
-        return PermissionsAPIHook.hasPermission(getPlayer().createCommandSourceStack(), permission);
+        return PermissionsAPIHook.hasPermission(getPlayer(), permission);
     }
 
     @Override
